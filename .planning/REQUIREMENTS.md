@@ -7,7 +7,7 @@
 
 ### Backend Foundation
 
-- [ ] **BACK-01**: Developer can initialize a `backend/` Node.js project from scratch with TypeScript and npm scripts for development, build, and verification.
+- [x] **BACK-01**: Developer can initialize a `backend/` Node.js project from scratch with TypeScript and npm scripts for development, build, and verification.
 - [ ] **BACK-02**: Developer can run an Express application with centralized routing, error handling, and request JSON parsing.
 - [ ] **BACK-03**: Developer can load and validate backend environment configuration from `.env` values.
 - [ ] **BACK-04**: Developer can connect Prisma to PostgreSQL with a committed schema baseline and generated client workflow.
@@ -134,7 +134,7 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BACK-01 | Phase 1 | Pending |
+| BACK-01 | Phase 1 | Complete |
 | BACK-02 | Phase 1 | Pending |
 | BACK-03 | Phase 1 | Pending |
 | BACK-04 | Phase 1 | Pending |
