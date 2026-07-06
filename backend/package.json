@@ -9,7 +9,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "prisma:generate": "prisma generate",
     "test": "vitest run --config vitest.config.ts --passWithNoTests",
-    "verify": "npm run typecheck && npm run build"
+    "verify:health": "vitest run --config vitest.config.ts src/tests/app.test.ts",
+    "verify": "npm run prisma:generate && npm run typecheck && npm run build && npm run verify:health"
   },
   "keywords": [],
   "author": "",
