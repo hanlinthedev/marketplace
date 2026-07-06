@@ -11,7 +11,7 @@ Build the MVP as a horizontal, backend-first sequence. The roadmap starts with b
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions marked with INSERTED
 
-- [ ] **Phase 1: Backend Foundation** - Initialize backend project, TypeScript/Express/Prisma/PostgreSQL structure, health route, config, error handling, and first verification commands.
+- [x] **Phase 1: Backend Foundation** - Initialize backend project, TypeScript/Express/Prisma/PostgreSQL structure, health route, config, error handling, and first verification commands. (completed 2026-07-06)
 - [ ] **Phase 2: Backend API Documentation** - Document health, errors, environment, and planned module API contracts before frontend work.
 - [ ] **Phase 3: Backend Marketplace Modules** - Implement auth, shop, and product module foundations with validation and ownership rules.
 - [ ] **Phase 4: Cart, Order, and Delivery Backend Flow** - Implement buyer cart, order placement, shop order views, and delivery status workflow.
@@ -34,14 +34,14 @@ Build the MVP as a horizontal, backend-first sequence. The roadmap starts with b
   4. Prisma is configured for PostgreSQL with schema/client generation workflow documented in package scripts or docs.
   5. Backend folder structure clearly separates app setup, config, database, middleware, routes, modules, and tests/verification.
 
-**Plans**: 3/4 plans executed
+**Plans**: 4/4 plans complete
 
 Plans:
 
 - [x] 01-01: Initialize npm, TypeScript, package scripts, and backend folder conventions.
 - [x] 01-02: Wire Express app, server entrypoint, routing shell, health route, and centralized error handling.
 - [x] 01-03: Add environment validation and Prisma/PostgreSQL baseline.
-- [ ] 01-04: Add first verification commands for typecheck/build and health route behavior.
+- [x] 01-04: Add first verification commands for typecheck/build and health route behavior.
 
 ### Phase 2: Backend API Documentation
 
@@ -180,7 +180,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Backend Foundation | 3/4 | In Progress |  |
+| 1. Backend Foundation | 4/4 | Complete   | 2026-07-06 |
 | 2. Backend API Documentation | 0/3 | Not started | - |
 | 3. Backend Marketplace Modules | 0/5 | Not started | - |
 | 4. Cart, Order, and Delivery Backend Flow | 0/5 | Not started | - |
