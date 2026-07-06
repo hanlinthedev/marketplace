@@ -1,5 +1,7 @@
 import { Router } from "express";
 
+import { checkDatabaseReadiness } from "../db/prisma.js";
+
 export type HealthResponse = {
   status: "ok";
   timestamp: string;
@@ -10,12 +12,14 @@ export type HealthResponse = {
 
 export const healthRouter = Router();
 
-healthRouter.get("/", (_req, res) => {
+healthRouter.get("/", async (_req, res) => {
+  const databaseReady = await checkDatabaseReadiness();
+
   const response: HealthResponse = {
     status: "ok",
     timestamp: new Date().toISOString(),
     database: {
-      ready: false,
+      ready: databaseReady,
     },
   };
 

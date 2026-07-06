@@ -1,7 +1,7 @@
 import app from "./app.js";
+import { env } from "./config/env.js";
 
-const DEFAULT_PORT = 3000;
-const port = Number(process.env.PORT ?? DEFAULT_PORT);
+const port = env.PORT;
 
 const server = app.listen(port, () => {
   console.log(`Backend API listening on port ${port}`);
