@@ -14,11 +14,10 @@ Users can complete the core marketplace loop: authenticate, browse shop products
 
 ### Validated
 
-(None yet - ship to validate)
+- ✓ Backend foundation initialized and verified — Phase 1
 
 ### Active
 
-- [ ] Backend project is initialized from scratch with TypeScript, Express, PostgreSQL, Prisma, Zod, JWT authentication support, bcrypt, dotenv, health routing, environment config, error handling, and first verification commands.
 - [ ] Backend API documentation exists before frontend integration.
 - [ ] Backend verification confirms health, module contracts, validation, authentication, and marketplace API behavior.
 - [ ] Frontend project is initialized with React, TypeScript, Vite, Chakra UI, React Router, TanStack Query, and an Axios or small API client wrapper.
@@ -51,7 +50,7 @@ The desired build order is:
 5. Frontend integration
 6. End-to-end marketplace flow
 
-The backend starts from an empty repository by creating a `backend/` folder and initializing Node.js project infrastructure. The first backend slice should establish the foundation: TypeScript, Express app wiring, Prisma/PostgreSQL integration, clean folder structure, health route, environment config, centralized error handling, and verification commands.
+The backend starts from an empty repository by creating a `backend/` folder and initializing Node.js project infrastructure. Phase 1 completed this foundation: TypeScript, Express app wiring, Prisma/PostgreSQL integration, clean folder structure, health route with database readiness, environment config, centralized error handling, backend README commands, and verification commands.
 
 The MVP module boundaries are:
 
@@ -79,7 +78,9 @@ The frontend should be added only after the backend foundation, API documentatio
 |----------|-----------|---------|
 | Use a modular monolith for MVP | Keeps domain boundaries clear without microservice operational overhead | - Pending |
 | Build backend before frontend | API contracts and verification should stabilize before UI integration | - Pending |
-| Start with backend initialization from scratch | The repository is empty and needs a clean foundation before domain modules | - Pending |
+| Start with backend initialization from scratch | The repository is empty and needs a clean foundation before domain modules | ✓ Good |
+| Pin Prisma CLI/client to 6.19.3 for Phase 1 | Prisma 7.8.0 introduced a moderate audit finding through its CLI dependency chain during initialization | — Pending |
+| Keep Prisma schema placeholder-free in Phase 1 | Domain models belong in later backend module phases, not the foundation phase | — Pending |
 | Exclude payments, wallets, escrow, and marketplace extras from MVP | Core marketplace and delivery loop should validate first | - Pending |
 
 ## Evolution
@@ -100,4 +101,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-06 after initialization*
+*Last updated: 2026-07-06 after Phase 1 completion*
