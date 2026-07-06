@@ -34,12 +34,12 @@ Build the MVP as a horizontal, backend-first sequence. The roadmap starts with b
   4. Prisma is configured for PostgreSQL with schema/client generation workflow documented in package scripts or docs.
   5. Backend folder structure clearly separates app setup, config, database, middleware, routes, modules, and tests/verification.
 
-**Plans**: 1/4 plans executed
+**Plans**: 2/4 plans executed
 
 Plans:
 
 - [x] 01-01: Initialize npm, TypeScript, package scripts, and backend folder conventions.
-- [ ] 01-02: Wire Express app, server entrypoint, routing shell, health route, and centralized error handling.
+- [x] 01-02: Wire Express app, server entrypoint, routing shell, health route, and centralized error handling.
 - [ ] 01-03: Add environment validation and Prisma/PostgreSQL baseline.
 - [ ] 01-04: Add first verification commands for typecheck/build and health route behavior.
 
@@ -180,7 +180,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Backend Foundation | 1/4 | In Progress | - |
+| 1. Backend Foundation | 2/4 | In Progress | - |
 | 2. Backend API Documentation | 0/3 | Not started | - |
 | 3. Backend Marketplace Modules | 0/5 | Not started | - |
 | 4. Cart, Order, and Delivery Backend Flow | 0/5 | Not started | - |
