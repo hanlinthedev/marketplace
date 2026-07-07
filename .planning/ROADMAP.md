@@ -57,10 +57,14 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
+**Wave 1**
 
-- [ ] 02-01: Document shared API conventions and backend setup.
-- [ ] 02-02: Document auth, shop, and product contracts.
-- [ ] 02-03: Document cart, order, and delivery contracts.
+- [ ] 02-01-PLAN.md — Document shared API conventions and the backend-facing entry contract.
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 02-02-PLAN.md — Document auth, shop, and product API contracts.
+- [ ] 02-03-PLAN.md — Document cart, order, and delivery API contracts.
 
 ### Phase 3: Backend Marketplace Modules
 
