@@ -579,3 +579,250 @@ Use `401` when credentials are missing, expired, or invalid. Use `403` when the 
 - `Workflow notes`:
   - Shop order visibility is scoped to shop-owned lines and fulfillment needs, not unrestricted marketplace-wide order access.
   - This route is the primary handoff into delivery workflow management for shop-owned orders.
+
+## Delivery Module
+
+### Module auth default
+
+- Default access mode: Protected with actor-specific visibility.
+- Buyer-visible by default: delivery status reads for the buyer who placed the related order.
+- Shop-owner-visible by default: delivery initialization and status updates for orders tied to shops they control.
+- Ownership model:
+  - Delivery records belong to an order and inherit its buyer and shop visibility constraints.
+  - Buyers can observe delivery progress for their own orders.
+  - Authorized shop actors can initialize and advance the delivery workflow for orders relevant to their shop.
+- State transition notes:
+  - MVP delivery status progression is expected to move forward through a simple lifecycle such as `pending` -> `assigned` -> `picked_up` -> `in_transit` -> `delivered`.
+  - Failed or cancelled variants may be added later, but this phase only commits to forward-only validation for the core happy path.
+  - Invalid backward jumps or skipped states should fail explicitly rather than being silently coerced.
+- Workflow notes:
+  - Delivery begins only after a valid order exists.
+  - Delivery state is a fulfillment workflow layered on top of immutable order snapshot data.
+  - The docs intentionally avoid locking courier-assignment payload detail before Phase 4 implementation.
+
+### Endpoint: Initialize Delivery For Order
+
+- `Method`: `POST`
+- `Path`: `/api/v1/orders/{orderId}/delivery`
+- `Authentication`: `Required (planned JWT)`
+- `Status`: Planned delivery initialization endpoint
+- `Stability`: `Planned`
+- `Request shape`:
+  - Route identifies the order entering delivery workflow.
+  - Optional fulfillment metadata may be accepted later, such as assignment notes or estimated delivery windows.
+  - The MVP contract does not require a courier entity or external delivery provider model.
+- `Request example`:
+
+```json
+{
+  "status": "pending",
+  "notes": "Prepare for pickup."
+}
+```
+
+- `Response shape`:
+  - Delivery record linked to the order.
+  - Initial delivery status and minimal fulfillment context.
+  - Relationship back to the originating order for downstream tracking.
+- `Response example`:
+
+```json
+{
+  "delivery": {
+    "id": "del_123",
+    "orderId": "ord_123",
+    "status": "pending",
+    "notes": "Prepare for pickup."
+  }
+}
+```
+
+- `Validation rules`:
+  - `orderId` must be present and well-formed.
+  - The referenced order must exist and be eligible to enter delivery workflow.
+  - If an initial status is accepted, it must be a valid starting status for the delivery lifecycle.
+  - Duplicate initialization for the same order should fail cleanly or return the existing delivery according to final implementation, but the behavior must be explicit.
+- `Validation failures`:
+  - `400` with the shared error envelope for malformed order identifiers, invalid starting status, or payload fields that violate the accepted delivery-initialization contract.
+  - Example envelope:
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Delivery initialization request is invalid.",
+    "status": 400
+  }
+}
+```
+
+- `Authorization failures`:
+  - `401` with the shared error envelope when credentials are missing, expired, malformed, or fail verification.
+  - `403` with the shared error envelope when the authenticated caller is not allowed to initialize delivery for the specified order.
+  - Example `403` envelope:
+
+```json
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "You are not allowed to initialize delivery for this order.",
+    "status": 403
+  }
+}
+```
+
+- `Ownership rules`:
+  - Buyers do not initialize delivery for arbitrary orders.
+  - Only authorized shop-side actors for the related order should be able to create or trigger the delivery record.
+- `State transition notes`:
+  - Initialization creates the first delivery status in the workflow.
+  - The starting status should be explicit and validated rather than inferred from arbitrary client values.
+- `Workflow notes`:
+  - This endpoint is the contract bridge between order placement and delivery tracking.
+  - Once created, the delivery record becomes the source for future delivery status reads and updates.
+
+### Endpoint: Get Delivery Status
+
+- `Method`: `GET`
+- `Path`: `/api/v1/deliveries/{deliveryId}`
+- `Authentication`: `Required (planned JWT)`
+- `Status`: Planned delivery status read endpoint
+- `Stability`: `Mostly settled`
+- `Request shape`:
+  - No request body.
+  - Route identifies the delivery record to retrieve.
+- `Request example`:
+
+```json
+{}
+```
+
+- `Response shape`:
+  - Delivery status detail for an authorized buyer or shop actor.
+  - Current status, linked order identity, and optional recent transition metadata.
+- `Response example`:
+
+```json
+{
+  "delivery": {
+    "id": "del_123",
+    "orderId": "ord_123",
+    "status": "in_transit",
+    "updatedAt": "2026-07-07T13:45:00.000Z"
+  }
+}
+```
+
+- `Validation rules`:
+  - `deliveryId` must be present and well-formed.
+  - Caller must be related to the delivery through the order's buyer or authorized shop ownership context.
+- `Validation failures`:
+  - `400` with the shared error envelope for malformed route identifiers.
+- `Authorization failures`:
+  - `401` with the shared error envelope for missing or invalid credentials.
+  - `403` with the shared error envelope when the caller is authenticated but not allowed to view the specified delivery.
+- `Ownership rules`:
+  - Buyers may view delivery records only for their own orders.
+  - Shop owners may view delivery records only for orders tied to shops they control.
+- `State transition notes`:
+  - Reads expose the current status only; they do not mutate workflow state.
+  - Later implementations may include a transition history, but the MVP contract only requires the current state.
+- `Workflow notes`:
+  - This endpoint is the buyer-facing and shop-facing source of truth for active delivery progress.
+  - Order snapshot data remains in the order record; delivery reads focus on fulfillment state.
+
+### Endpoint: Update Delivery Status
+
+- `Method`: `PATCH`
+- `Path`: `/api/v1/deliveries/{deliveryId}`
+- `Authentication`: `Required (planned JWT)`
+- `Status`: Planned delivery status update endpoint
+- `Stability`: `Mostly settled`
+- `Request shape`:
+  - Route identifies the delivery record being updated.
+  - Body provides the requested next delivery status.
+  - Optional lightweight notes may be accepted, but the contract does not yet lock them.
+- `Request example`:
+
+```json
+{
+  "status": "picked_up",
+  "notes": "Courier collected the package."
+}
+```
+
+- `Response shape`:
+  - Updated delivery record with the accepted status transition.
+  - Current state after the update and any lightweight metadata retained by the workflow.
+- `Response example`:
+
+```json
+{
+  "delivery": {
+    "id": "del_123",
+    "orderId": "ord_123",
+    "status": "picked_up",
+    "notes": "Courier collected the package."
+  }
+}
+```
+
+- `Validation rules`:
+  - `deliveryId` must be present and well-formed.
+  - `status` is required and must be one of the documented MVP delivery statuses.
+  - The requested next status must be a valid forward transition from the current state.
+  - Unsupported status values or skipped-state transitions must be rejected explicitly.
+- `Validation failures`:
+  - `400` with the shared error envelope for malformed identifiers, missing status, unsupported status values, or invalid transition requests.
+  - Example invalid transition envelope:
+
+```json
+{
+  "error": {
+    "code": "INVALID_DELIVERY_TRANSITION",
+    "message": "The requested delivery status transition is not allowed.",
+    "status": 400
+  }
+}
+```
+
+- `Authorization failures`:
+  - `401` with the shared error envelope for missing or invalid credentials.
+  - `403` with the shared error envelope when the caller is authenticated but is not an authorized actor for delivery updates on this order.
+  - Example `401` envelope:
+
+```json
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Authentication is required to update delivery status.",
+    "status": 401
+  }
+}
+```
+
+- `Ownership rules`:
+  - Buyers can monitor delivery but should not advance status through this endpoint in the MVP baseline.
+  - Authorized shop-side actors control delivery progression unless a later phase introduces a dedicated courier role.
+- `State transition notes`:
+  - Valid status progression should remain forward-only across the documented lifecycle.
+  - Requests that attempt backward moves, duplicate terminal transitions, or skipped states should fail rather than mutate partially.
+  - `delivered` should be treated as terminal for the MVP happy path unless a future phase explicitly documents exceptions.
+- `Workflow notes`:
+  - Delivery updates are the primary enforcement point for fulfillment state integrity in Phase 4.
+  - Failure behavior for invalid transition, unauthorized access, and missing delivery resources must remain explicit so later implementation does not drift toward permissive defaults.
+
+### Missing Resource Behavior
+
+- Delivery routes should return `404` with the shared error envelope when the target order or delivery record does not exist.
+- Example `NOT_FOUND` envelope:
+
+```json
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Route GET /api/v1/deliveries/del_missing was not found.",
+    "status": 404
+  }
+}
+```
