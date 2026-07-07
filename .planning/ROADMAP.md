@@ -12,7 +12,7 @@ Build the MVP as a horizontal, backend-first sequence. The roadmap starts with b
 - Decimal phases (2.1, 2.2): Urgent insertions marked with INSERTED
 
 - [x] **Phase 1: Backend Foundation** - Initialize backend project, TypeScript/Express/Prisma/PostgreSQL structure, health route, config, error handling, and first verification commands. (completed 2026-07-06)
-- [ ] **Phase 2: Backend API Documentation** - Document health, errors, environment, and planned module API contracts before frontend work.
+- [x] **Phase 2: Backend API Documentation** - Document health, errors, environment, and planned module API contracts before frontend work. (completed 2026-07-07)
 - [ ] **Phase 3: Backend Marketplace Modules** - Implement auth, shop, and product module foundations with validation and ownership rules.
 - [ ] **Phase 4: Cart, Order, and Delivery Backend Flow** - Implement buyer cart, order placement, shop order views, and delivery status workflow.
 - [ ] **Phase 5: Backend Verification Hardening** - Expand backend verification across auth, validation, module contracts, and marketplace happy paths.
@@ -54,7 +54,7 @@ Plans:
   2. Documentation lists endpoint contracts for auth, shop, product, cart, order, and delivery modules.
   3. Each documented endpoint includes method, path, auth requirement, request shape, response shape, and validation failure behavior.
 
-**Plans**: 2/3 plans executed
+**Plans**: 3/3 plans complete
 
 Plans:
 **Wave 1**
@@ -64,7 +64,7 @@ Plans:
 **Wave 2** *(blocked on Wave 1 completion)*
 
 - [x] 02-02-PLAN.md — Document auth, shop, and product API contracts.
-- [ ] 02-03-PLAN.md — Document cart, order, and delivery API contracts.
+- [x] 02-03-PLAN.md — Document cart, order, and delivery API contracts.
 
 ### Phase 3: Backend Marketplace Modules
 
@@ -185,7 +185,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Backend Foundation | 4/4 | Complete    | 2026-07-06 |
-| 2. Backend API Documentation | 2/3 | In Progress|  |
+| 2. Backend API Documentation | 3/3 | Complete   | 2026-07-07 |
 | 3. Backend Marketplace Modules | 0/5 | Not started | - |
 | 4. Cart, Order, and Delivery Backend Flow | 0/5 | Not started | - |
 | 5. Backend Verification Hardening | 0/4 | Not started | - |

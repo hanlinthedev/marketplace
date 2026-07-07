@@ -5,16 +5,16 @@ milestone_name: milestone
 current_phase: 02
 current_phase_name: backend-api-documentation
 status: verifying
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-07-07T13:00:53.964Z"
+stopped_at: Completed 02-03-PLAN.md
+last_updated: "2026-07-07T13:17:02.295Z"
 last_activity: 2026-07-07
 last_activity_desc: Completed 02-backend-api-documentation-02-PLAN.md
 progress:
   total_phases: 7
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 7
-  completed_plans: 6
-  percent: 14
+  completed_plans: 7
+  percent: 29
 ---
 
 # Project State
@@ -31,7 +31,7 @@ See: .planning/PROJECT.md (updated 2026-07-06)
 Phase: 02 (backend-api-documentation) — VERIFYING
 Plan: 3 of 3
 Status: Phase complete — ready for verification
-Last activity: 2026-07-07 — Completed 02-backend-api-documentation-02-PLAN.md
+Last activity: 2026-07-07 — Completed 02-backend-api-documentation-03-PLAN.md
 
 Progress: [██████████] 100%
 
@@ -52,10 +52,11 @@ Progress: [██████████] 100%
 **Recent Trend:**
 
 - Last 5 plans: 01-01 (32min), 01-02 (11min), 01-03 (36min), 01-04 (18min)
-- Trend: Backend foundation execution is complete and ready for verification
+- Trend: Backend API documentation is complete and ready for verification
 
 | Phase 02-backend-api-documentation P01 | 7min | 2 tasks | 2 files |
 | Phase 02 P02 | 20min | 2 tasks | 1 files |
+| Phase 02 P03 | 9min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -82,6 +83,9 @@ Recent decisions affecting current work:
 - [Phase 02-backend-api-documentation]: Use shared endpoint fields Method, Path, Authentication, Status, Stability, Response, and Validation failures for later module docs. — Captured in .planning/phases/02-backend-api-documentation/02-01-SUMMARY.md and 02-shared-api-conventions.md for downstream plan reuse.
 - [Phase 02]: Keep auth, shop, and product contracts standalone by repeating shared auth and error expectations inside each module section.
 - [Phase 02]: Document owner-write routes with explicit 401 versus 403 behavior while keeping payload shapes intentionally high-level.
+- [Phase 02]: Document cart totals as server-derived values from current product prices while keeping payload detail intentionally high-level.
+- [Phase 02]: Treat order creation as a cart-to-snapshot transition so downstream work does not depend on mutable catalog state.
+- [Phase 02]: Constrain delivery updates with explicit actor rules and forward-only status transition notes to avoid permissive behavior in Phase 4.
 
 ### Pending Todos
 
@@ -100,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-07T13:00:53.707Z
-Stopped at: Completed 02-02-PLAN.md
+Last session: 2026-07-07T13:17:02.220Z
+Stopped at: Completed 02-03-PLAN.md
 Resume file: None
