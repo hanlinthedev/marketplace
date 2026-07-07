@@ -16,9 +16,9 @@
 
 ### API Documentation
 
-- [ ] **DOCS-01**: Developer can read backend API documentation covering auth, shop, product, cart, order, delivery, health, error format, and environment setup.
+- [x] **DOCS-01**: Developer can read backend API documentation covering auth, shop, product, cart, order, delivery, health, error format, and environment setup.
 - [ ] **DOCS-02**: Developer can see request/response examples and validation rules for each MVP endpoint.
-- [ ] **DOCS-03**: Frontend integration can proceed from documented API contracts without reading backend internals.
+- [x] **DOCS-03**: Frontend integration can proceed from documented API contracts without reading backend internals.
 
 ### Backend Verification
 
@@ -140,9 +140,9 @@
 | BACK-04 | Phase 1 | Complete |
 | BACK-05 | Phase 1 | Complete |
 | BACK-06 | Phase 1 | Complete |
-| DOCS-01 | Phase 2 | Pending |
+| DOCS-01 | Phase 2 | Complete |
 | DOCS-02 | Phase 2 | Pending |
-| DOCS-03 | Phase 2 | Pending |
+| DOCS-03 | Phase 2 | Complete |
 | AUTH-01 | Phase 3 | Pending |
 | AUTH-02 | Phase 3 | Pending |
 | AUTH-03 | Phase 3 | Pending |
