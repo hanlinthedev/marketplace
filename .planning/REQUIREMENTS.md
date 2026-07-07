@@ -7,12 +7,12 @@
 
 ### Backend Foundation
 
-- [ ] **BACK-01**: Developer can initialize a `backend/` Node.js project from scratch with TypeScript and npm scripts for development, build, and verification.
-- [ ] **BACK-02**: Developer can run an Express application with centralized routing, error handling, and request JSON parsing.
-- [ ] **BACK-03**: Developer can load and validate backend environment configuration from `.env` values.
-- [ ] **BACK-04**: Developer can connect Prisma to PostgreSQL with a committed schema baseline and generated client workflow.
-- [ ] **BACK-05**: User or operator can call a health endpoint and receive service/database readiness information.
-- [ ] **BACK-06**: Developer can run first verification commands that prove TypeScript compilation and health route behavior.
+- [x] **BACK-01**: Developer can initialize a `backend/` Node.js project from scratch with TypeScript and npm scripts for development, build, and verification.
+- [x] **BACK-02**: Developer can run an Express application with centralized routing, error handling, and request JSON parsing.
+- [x] **BACK-03**: Developer can load and validate backend environment configuration from `.env` values.
+- [x] **BACK-04**: Developer can connect Prisma to PostgreSQL with a committed schema baseline and generated client workflow.
+- [x] **BACK-05**: User or operator can call a health endpoint and receive service/database readiness information.
+- [x] **BACK-06**: Developer can run first verification commands that prove TypeScript compilation and health route behavior.
 
 ### API Documentation
 
@@ -134,12 +134,12 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BACK-01 | Phase 1 | Pending |
-| BACK-02 | Phase 1 | Pending |
-| BACK-03 | Phase 1 | Pending |
-| BACK-04 | Phase 1 | Pending |
-| BACK-05 | Phase 1 | Pending |
-| BACK-06 | Phase 1 | Pending |
+| BACK-01 | Phase 1 | Complete |
+| BACK-02 | Phase 1 | Complete |
+| BACK-03 | Phase 1 | Complete |
+| BACK-04 | Phase 1 | Complete |
+| BACK-05 | Phase 1 | Complete |
+| BACK-06 | Phase 1 | Complete |
 | DOCS-01 | Phase 2 | Pending |
 | DOCS-02 | Phase 2 | Pending |
 | DOCS-03 | Phase 2 | Pending |
@@ -188,6 +188,7 @@
 | E2E-03 | Phase 7 | Pending |
 
 **Coverage:**
+
 - v1 requirements: 52 total
 - Mapped to phases: 52
 - Unmapped: 0
