@@ -268,3 +268,316 @@ Use `401` when credentials are missing, expired, or invalid. Use `403` when the 
   - This endpoint completes the planned frontend auth loop: register, login, then retrieve the current authenticated session identity.
   - The exact header name and token prefix remain provisional until auth middleware exists.
   - The user summary should stay compact enough for navbar, session restore, and ownership-aware UI checks.
+
+## Shop Module
+
+### Module auth default
+
+- Default access mode: Mixed.
+- Public by default: shop listing and shop detail reads.
+- Owner-protected by default: shop creation and later management actions that mutate shop-owned data.
+- Error reminder: public reads do not require credentials, owner-write routes should return `401` for missing or invalid credentials and `403` when an authenticated caller is not the owning shop actor.
+- Standalone note: all failures continue to use the shared JSON error envelope documented at the top of this file.
+
+### Endpoint: List Shops
+
+- `Method`: `GET`
+- `Path`: `/api/v1/shops`
+- `Authentication`: `None`
+- `Status`: Planned public directory endpoint
+- `Stability`: `Mostly settled`
+- `Request shape`:
+  - No request body.
+  - Optional query groups for pagination, lightweight search, or availability filtering may be added during implementation.
+- `Request example`:
+
+```json
+{}
+```
+
+- `Response shape`:
+  - Collection of shop summary records.
+  - Summary fields should be enough for storefront browsing, such as id, display name, description snippet, and current availability hints.
+  - Collection metadata such as pagination may be added later without changing the endpoint purpose.
+- `Response example`:
+
+```json
+{
+  "items": [
+    {
+      "id": "shop_123",
+      "name": "Downtown Market",
+      "slug": "downtown-market",
+      "status": "active"
+    }
+  ]
+}
+```
+
+- `Validation rules`:
+  - Query values, if supported, must be well-formed and within documented pagination or filter bounds.
+  - Unsupported query types should be rejected consistently if implementation chooses strict validation.
+- `Validation failures`:
+  - `400` with the shared error envelope for malformed query parameters.
+- `Authorization failures`:
+  - `401`: Not expected for the default public listing behavior.
+  - `403`: Not expected unless future policy introduces restricted visibility tiers.
+- `Notes`:
+  - Keep the response summary-oriented; frontend lists should not depend on deep shop internals at this stage.
+  - This route is the primary public discovery surface for Phase 3 shop browsing.
+
+### Endpoint: Shop Detail
+
+- `Method`: `GET`
+- `Path`: `/api/v1/shops/{shopId}`
+- `Authentication`: `None`
+- `Status`: Planned public detail endpoint
+- `Stability`: `Mostly settled`
+- `Request shape`:
+  - Path parameter identifying the target shop.
+  - No request body.
+- `Request example`:
+
+```json
+{}
+```
+
+- `Response shape`:
+  - Single shop detail record with storefront-safe fields.
+  - May include descriptive fields, ownership-agnostic metadata, and high-level operational status.
+- `Response example`:
+
+```json
+{
+  "shop": {
+    "id": "shop_123",
+    "name": "Downtown Market",
+    "slug": "downtown-market",
+    "description": "Local goods and essentials.",
+    "status": "active"
+  }
+}
+```
+
+- `Validation rules`:
+  - `shopId` must be present and match the eventual route identifier format.
+- `Validation failures`:
+  - `400` with the shared error envelope for malformed shop identifiers.
+  - `404` with the shared error envelope when the shop does not exist after implementation.
+- `Authorization failures`:
+  - `401`: Not expected for the public-read baseline.
+  - `403`: Not expected for the public-read baseline.
+- `Notes`:
+  - Public detail should avoid leaking owner-only management data.
+  - Product browsing can build from this endpoint plus the dedicated product list route.
+
+### Endpoint: Create Shop
+
+- `Method`: `POST`
+- `Path`: `/api/v1/shops`
+- `Authentication`: `Required (planned JWT)`
+- `Status`: Planned owner onboarding endpoint
+- `Stability`: `Planned`
+- `Request shape`:
+  - Core shop identity fields such as display name.
+  - Lightweight profile fields such as description, contact summary, or location summary may be accepted.
+  - No media upload contract is included in MVP scope.
+- `Request example`:
+
+```json
+{
+  "name": "Downtown Market",
+  "description": "Local goods and essentials.",
+  "location": "Yangon"
+}
+```
+
+- `Response shape`:
+  - Created shop summary or detail record.
+  - Ownership association to the authenticated caller is implied, even if not every internal ownership field is exposed.
+- `Response example`:
+
+```json
+{
+  "shop": {
+    "id": "shop_123",
+    "name": "Downtown Market",
+    "slug": "downtown-market",
+    "description": "Local goods and essentials.",
+    "status": "active"
+  }
+}
+```
+
+- `Validation rules`:
+  - Authenticated caller is required.
+  - Shop name must be present.
+  - Body fields should be trimmed, typed correctly, and checked against baseline length constraints.
+- `Validation failures`:
+  - `400` with the shared error envelope for malformed JSON, missing required fields, or invalid field lengths.
+- `Authorization failures`:
+  - `401` with the shared error envelope when credentials are missing or invalid.
+  - `403` with the shared error envelope when an authenticated caller is not allowed to create or own a shop under future policy rules.
+- `Notes`:
+  - This endpoint is the contract anchor for `SHOP-01`.
+  - Ownership enforcement must remain explicit in implementation so shop writes do not collapse into any-authenticated-user behavior.
+
+## Product Module
+
+### Module auth default
+
+- Default access mode: Mixed.
+- Public by default: product listing and product detail reads.
+- Owner-protected by default: product creation and later product management actions under a shop.
+- Error reminder: owner-write product routes must distinguish `401` missing or invalid credentials from `403` authenticated but non-owning callers.
+- Standalone note: product docs intentionally repeat auth and error assumptions here so frontend and backend planning can use this file without reopening the shared conventions document.
+
+### Endpoint: List Products By Shop
+
+- `Method`: `GET`
+- `Path`: `/api/v1/shops/{shopId}/products`
+- `Authentication`: `None`
+- `Status`: Planned public catalog endpoint
+- `Stability`: `Mostly settled`
+- `Request shape`:
+  - Path parameter identifying the parent shop.
+  - Optional query groups for pagination, category-like filtering, or stock visibility may be added later.
+- `Request example`:
+
+```json
+{}
+```
+
+- `Response shape`:
+  - Collection of product summary records scoped to one shop.
+  - Summary fields should be enough for storefront browsing, such as id, name, price, currency, and availability snapshot.
+- `Response example`:
+
+```json
+{
+  "items": [
+    {
+      "id": "prd_123",
+      "shopId": "shop_123",
+      "name": "Fresh Tea Leaves",
+      "price": 1200,
+      "currency": "MMK",
+      "availability": "in_stock"
+    }
+  ]
+}
+```
+
+- `Validation rules`:
+  - `shopId` must be present and valid.
+  - Query parameters, if supported, must be well-formed.
+- `Validation failures`:
+  - `400` with the shared error envelope for malformed route or query values.
+  - `404` with the shared error envelope if the shop does not exist once implemented.
+- `Authorization failures`:
+  - `401`: Not expected for the public-read baseline.
+  - `403`: Not expected for the public-read baseline.
+- `Notes`:
+  - This endpoint is the product discovery baseline for `PROD-02`.
+  - Product summaries should remain compact enough for shop storefront rendering and cart entry points.
+
+### Endpoint: Product Detail
+
+- `Method`: `GET`
+- `Path`: `/api/v1/products/{productId}`
+- `Authentication`: `None`
+- `Status`: Planned public detail endpoint
+- `Stability`: `Planned`
+- `Request shape`:
+  - Path parameter identifying the product.
+  - No request body.
+- `Request example`:
+
+```json
+{}
+```
+
+- `Response shape`:
+  - Single product detail record.
+  - Detail fields should cover cart and order prerequisites, such as identity, display name, description, price, currency, availability, and parent shop reference.
+- `Response example`:
+
+```json
+{
+  "product": {
+    "id": "prd_123",
+    "shopId": "shop_123",
+    "name": "Fresh Tea Leaves",
+    "description": "Loose leaf tea for everyday brewing.",
+    "price": 1200,
+    "currency": "MMK",
+    "availability": "in_stock"
+  }
+}
+```
+
+- `Validation rules`:
+  - `productId` must be present and match the eventual route identifier format.
+- `Validation failures`:
+  - `400` with the shared error envelope for malformed product identifiers.
+  - `404` with the shared error envelope when the product does not exist.
+- `Authorization failures`:
+  - `401`: Not expected for the public-read baseline.
+  - `403`: Not expected for the public-read baseline.
+- `Notes`:
+  - This route anchors `PROD-03` and should remain safe for anonymous storefront browsing.
+  - Media upload stays out of scope, so product detail focuses on text and pricing data only.
+
+### Endpoint: Create Product
+
+- `Method`: `POST`
+- `Path`: `/api/v1/shops/{shopId}/products`
+- `Authentication`: `Required (planned JWT)`
+- `Status`: Planned owner catalog-write endpoint
+- `Stability`: `Planned`
+- `Request shape`:
+  - Path parameter identifying the parent shop.
+  - Product definition fields sufficient for cart and order flows, such as name, description, price, currency, and availability-related state.
+- `Request example`:
+
+```json
+{
+  "name": "Fresh Tea Leaves",
+  "description": "Loose leaf tea for everyday brewing.",
+  "price": 1200,
+  "currency": "MMK",
+  "availability": "in_stock"
+}
+```
+
+- `Response shape`:
+  - Created product record with parent shop association.
+  - Product payload should remain oriented around storefront and ordering needs, not internal storage detail.
+- `Response example`:
+
+```json
+{
+  "product": {
+    "id": "prd_123",
+    "shopId": "shop_123",
+    "name": "Fresh Tea Leaves",
+    "price": 1200,
+    "currency": "MMK",
+    "availability": "in_stock"
+  }
+}
+```
+
+- `Validation rules`:
+  - Authenticated caller is required.
+  - `shopId` must be valid.
+  - Name, price, and currency are required MVP-level fields.
+  - Price must be numeric and non-negative within the eventual storage format.
+- `Validation failures`:
+  - `400` with the shared error envelope for malformed route identifiers, missing required fields, invalid numeric values, or unsupported body types.
+- `Authorization failures`:
+  - `401` with the shared error envelope when credentials are missing, expired, or invalid.
+  - `403` with the shared error envelope when the caller is authenticated but does not own the target shop.
+- `Notes`:
+  - This endpoint ties product ownership to shop ownership rather than introducing a separate product-owner concept.
+  - The contract stays high-level on numeric precision and inventory modeling so implementation can choose the final persistence shape later.
