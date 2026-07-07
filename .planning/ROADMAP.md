@@ -54,7 +54,7 @@ Plans:
   2. Documentation lists endpoint contracts for auth, shop, product, cart, order, and delivery modules.
   3. Each documented endpoint includes method, path, auth requirement, request shape, response shape, and validation failure behavior.
 
-**Plans**: 1/3 plans executed
+**Plans**: 2/3 plans executed
 
 Plans:
 **Wave 1**
@@ -63,7 +63,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 02-02-PLAN.md — Document auth, shop, and product API contracts.
+- [x] 02-02-PLAN.md — Document auth, shop, and product API contracts.
 - [ ] 02-03-PLAN.md — Document cart, order, and delivery API contracts.
 
 ### Phase 3: Backend Marketplace Modules
@@ -185,7 +185,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Backend Foundation | 4/4 | Complete    | 2026-07-06 |
-| 2. Backend API Documentation | 1/3 | In Progress|  |
+| 2. Backend API Documentation | 2/3 | In Progress|  |
 | 3. Backend Marketplace Modules | 0/5 | Not started | - |
 | 4. Cart, Order, and Delivery Backend Flow | 0/5 | Not started | - |
 | 5. Backend Verification Hardening | 0/4 | Not started | - |
